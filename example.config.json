@@ -1,0 +1,39 @@
+{
+  "timezone": "Asia/Taipei",
+  "logLevel": "info",
+  "dataDir": "/data",
+  "runOnStartup": true,
+  "checkIn": {
+    "enabled": true,
+    "cron": "5 0 * * *",
+    "jitterSeconds": 60,
+    "language": "en"
+  },
+  "codeRedeem": {
+    "enabled": true,
+    "cron": "0 * * * *",
+    "jitterSeconds": 120,
+    "codesApiUrl": "https://api.ennead.cc/codes/endfield",
+    "platforms": ["iOS", "Windows"]
+  },
+  "notifications": {
+    "discord": {
+      "enabled": false,
+      "webhookUrl": "https://discord.com/api/webhooks/YOUR_ID/YOUR_TOKEN",
+      "mode": "all",
+      "checkInMode": "",
+      "codeRedeemMode": "",
+      "notifyAlreadyCheckedIn": false,
+      "mentionUserId": ""
+    }
+  },
+  "accounts": [
+    {
+      "name": "Main",
+      "accountToken": "PASTE_YOUR_ACCOUNT_TOKEN_HERE",
+      "checkIn": true,
+      "codeRedeem": true,
+      "platforms": []
+    }
+  ]
+}

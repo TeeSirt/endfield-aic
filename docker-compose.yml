@@ -1,0 +1,13 @@
+services:
+  endfield-aic:
+    # Option 1: Pull prebuilt multi-arch image from GHCR (recommended)
+    image: ghcr.io/underlotus/endfield-aic:latest
+    # Option 2: Build locally from source (uncomment build and comment out image if desired)
+    # build: .
+    container_name: endfield-aic
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Taipei
+    volumes:
+      - ./config.json:/config/config.json:ro
+      - ./data:/data

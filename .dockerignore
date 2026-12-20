@@ -1,0 +1,10 @@
+.git
+.github
+.env
+.env.*
+config.json
+data/
+bin/
+dist/
+*.md
+!LICENSE

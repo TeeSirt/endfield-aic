@@ -1,0 +1,21 @@
+# Binaries & build output
+/endfield-aic
+/bin/
+/dist/
+*.exe
+
+# Local secrets & runtime state
+config.json
+.env
+.env.*
+/data/
+
+# Local working notes (not committed)
+AGENTS.md
+REFERENCES.md
+
+# OS / editor noise
+.DS_Store
+*.swp
+.idea/
+.vscode/
