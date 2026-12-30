@@ -2,18 +2,16 @@ name: Endfield Auto Check-in & Code Redeem
 
 on:
   schedule:
-    # This runs at 00:05 UTC every day. Adjust to your preferred time.
+    # Runs at 00:05 UTC every day
     - cron: '5 0 * * *'
-  workflow_dispatch: # This lets you manually trigger the workflow for testing.
+  workflow_dispatch:  # Allows manual trigger for testing
 
 jobs:
   run-endfield-aic:
     runs-on: ubuntu-latest
     container:
       image: ghcr.io/underlotus/endfield-aic:latest
-      credentials:
-        username: ${{ github.actor }}
-        password: ${{ secrets.GITHUB_TOKEN }}
+      options: --user root   # <-- THIS FIXES THE PERMISSION ERROR
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
