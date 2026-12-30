@@ -2,21 +2,15 @@ name: Endfield Auto Check-in & Code Redeem
 
 on:
   schedule:
-    # Runs at 00:05 UTC every day
+    # 每天 00:05 UTC 自动执行（北京时间 08:05）
     - cron: '5 0 * * *'
-  workflow_dispatch:  # Allows manual trigger for testing
+  workflow_dispatch: # 支持在 Actions 页面手动测试
 
 jobs:
   run-endfield-aic:
     runs-on: ubuntu-latest
-    container:
-      image: ghcr.io/underlotus/endfield-aic:latest
-      options: --user root   # <-- THIS FIXES THE PERMISSION ERROR
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Create config.json from secret
+      - name: Generate config.json
         run: |
           cat > config.json <<EOF
           {
@@ -36,4 +30,8 @@ jobs:
           EOF
 
       - name: Run check-in and code redemption
-        run: ./endfield-aic run -config config.json
+        run: |
+          docker run --rm \
+            -v ${{ github.workspace }}/config.json:/config.json \
+            ghcr.io/underlotus/endfield-aic:latest \
+            run -config /config.json
