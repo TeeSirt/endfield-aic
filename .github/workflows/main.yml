@@ -2,15 +2,15 @@ name: Endfield Auto Check-in & Code Redeem
 
 on:
   schedule:
-    # 每天 00:05 UTC 自动执行（北京时间 08:05）
+    # Runs at 00:05 UTC every day
     - cron: '5 0 * * *'
-  workflow_dispatch: # 支持在 Actions 页面手动测试
+  workflow_dispatch:  # Allows manual trigger for testing
 
 jobs:
   run-endfield-aic:
     runs-on: ubuntu-latest
     steps:
-      - name: Generate config.json
+      - name: Create config.json
         run: |
           cat > config.json <<EOF
           {
@@ -29,9 +29,14 @@ jobs:
           }
           EOF
 
-      - name: Run check-in and code redemption
+      - name: Create data directory
+        run: mkdir -p data
+
+      - name: Run endfield-aic
         run: |
           docker run --rm \
+            --user root \
             -v ${{ github.workspace }}/config.json:/config.json \
+            -v ${{ github.workspace }}/data:/data \
             ghcr.io/underlotus/endfield-aic:latest \
-            run -config /config.json
+            ./endfield-aic run -config /config.json
